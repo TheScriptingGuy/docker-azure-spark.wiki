@@ -7,11 +7,11 @@ Recommended is that you read the [generic Architecture of a Big Data System](htt
 
 # Metastore DB: Apache Derby
 
-We use Apache Derby, which is a Relational Database with a small footprint. Its often run as a embedded database in memory, this Docker Image keeps a Derby Network Server up and running so more services can use the Metastore Catalog & Database and data in the metastore can be used across multiple sessions. The decision to use Apache Derby is because of its small footprint, and that is used by default by the Hive Metastore.
+We use Apache Derby, which is a Relational Database with a small footprint. Its often run as a embedded database in memory, this Docker Image keeps a Derby Network Server up and running so more services can use the Metastore Catalog & Database and data in the metastore can be used across multiple sessions. The decision to use Apache Derby is because of its small footprint, and that is used by default by the Hive Metastore. Apache Derby runs on jdbc:derby://localhost:1527/metastore_db;create=true and is accessible with JDBC.
 
 # Metastore Catalog: Hive
 
-Hive is the default Metastore Catalog to go to when using Big Data Systems. Most Open-Source Big Data Services have a integration with Hive. Even Delta Lake, Iceberg and Hudi can refer the Hive Metastore. While Hive has some disadvantages such as no support for OpenJDK 11 or no High Availability Options, the integration of the Hive Metastore is so commonly used and referenced that its the best option. In the background of the Docker Container we start the Hive Metastore in the background.
+Hive is the default Metastore Catalog to go to when using Big Data Systems. Most Open-Source Big Data Services have a integration with Hive. Even Delta Lake, Iceberg and Hudi can refer the Hive Metastore. While Hive has some disadvantages such as no support for OpenJDK 11 or no High Availability Options, the integration of the Hive Metastore is so commonly used and referenced that its the best option. In the background of the Docker Container we start the Hive Metastore in the background. Hive metastore runs on thrift://localhost:9083
 
 # Batch/Stream Processing Service: Apache Spark
 
@@ -36,4 +36,4 @@ The Data Lake or distributed file system can be used by Spark or the Metastore C
 
 # SQL/JDBC/Thrift Server: Apache Kyuubi
 
-The last part of the Architecture implementation is a SQL Interface that can read/write Metastore tables and expose itself to JDBC/SQL clients such as DBeaver or Mysql. Apache Kyuubi runs on the Thrift url http://localhost:100009. Apache Kyuubi is configured to look at the Hive Metastore and use Spark for processing. This means that when you run a Spark SQL query on localhost:100009 Apache Kyuubi will send a request to Spark to execute the SQL for it. The big advantage is that you can connect with a regular database tool to your Metastore Catalog and manipulate data session independent data using SQL. All installed libraries on Spark will be supported in Apache Kyuubi. In this case Metastore Tables saved as Delta will be able to be read by Apache Kyuubi.
+The last part of the Architecture implementation is a SQL Interface that can read/write Metastore tables and expose itself to JDBC/SQL clients such as DBeaver or Mysql. Apache Kyuubi runs on the Thrift url jdbc:hive2://localhost:10009/default;. Apache Kyuubi is configured to look at the Hive Metastore and use Spark for processing. This means that when you run a Spark SQL query on localhost:10009 Apache Kyuubi will send a request to Spark to execute the SQL for it. The big advantage is that you can connect with a regular database tool to your Metastore Catalog and manipulate data session independent data using SQL. All installed libraries on Spark will be supported in Apache Kyuubi. In this case Metastore Tables saved as Delta will be able to be read by Apache Kyuubi.
