@@ -27,15 +27,14 @@ In Big Data Systems we need a file system which serves the principles previously
 
 ## Metastore Catalog
 
-As our distributed file system or data lake does not give us any structure, this can make Big Data Systems hard to work with. Data Analysts, Data Engineers and Data Scientists to browse and get specific file paths in the data lake to find the data that they need.
-
+As our distributed file system or data lake does not give us any structure, this can make Big Data Systems hard to work with. Data Analysts, Data Engineers and Data Scientists to browse and get specific file paths in the data lake to find the data that they need. This is not scalable, in Big Data Systems there is a concept of Metastore Catalog. This Catalog looks and feels like a regular Database System which is filled with Tabular Objects. In the catalog also information about all columns and datatypes are stored for the Tabular Objects.The Tabular Objects are not stored in the physical storage of the metastore, but just contain the file links to the distributed file system. The Metastore Catalog serves the purpose to make data easily findable and accessible for Data Analysts, Data Engineers and Data Scientists. Databases, schemas, tables and views can be defined and used by services which can use the Metastore Catalog.
 
 ## Metastore_DB
 
-
-
-
-
-## SQL/JDBC Interface
+The Metastore Catalog is a service that provides a interface to can provide other services with databases,schemas, tables and views. To serve other services with this information, the metadata of the catalog needs to be stored somewhere for the Metastore Catalog to access this. This metadata needs to be stored in a actual relational database where everything is stored in seperate tables. Such as a table for databases, a table for column information, a table for tables and a table for views.
 
 ## Batch/Stream Processing System
+
+Centric in Big Data Systems is a service for proce
+
+## SQL/JDBC Interface
