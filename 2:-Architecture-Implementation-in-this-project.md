@@ -19,11 +19,11 @@ We use Apache Derby, which is a Relational Database with a small footprint. Its 
 
 ## Metastore Catalog: Hive
 
-Hive is the default Metastore Catalog to go to when using Big Data Systems. Most Open-Source Big Data Services have a integration with Hive. Even Delta Lake, Iceberg and Hudi can refer the Hive Metastore. While Hive has some disadvantages such as no support for OpenJDK 11 or no High Availability Options, the integration of the Hive Metastore is so commonly used and referenced that its the best option. In the background of the Docker Container we start the Hive Metastore in the background. Hive metastore runs on thrift://localhost:9083
+Hive is the default Metastore Catalog to go to when using Big Data Systems. Most Open-Source Big Data Services have a integration with Hive. Even Delta Lake, Iceberg and Hudi can refer the Hive Metastore. While Hive has some disadvantages such as no support for OpenJDK 11 or no High Availability Options, the integration of the Hive Metastore is so commonly used and referenced that its the best option. In the background of the Docker Container we start the Hive Metastore in the background. Hive metastore runs on **thrift://localhost:9083**
 
 ## Batch/Stream Processing Service: Apache Spark
 
-The core of the Docker Container is the Batch/Stream Processing Service. Which is Apache Spark. There is a version of the Docker Container per Spark Major Version. Also requirements per Spark Major Versions such as Delta Lake Jars and Azure Storage Jars are included. Both the Python and Scala API's are available for programming the Batch and Stream Services.
+The core of the Docker Container is the Batch/Stream Processing Service. Which is Apache Spark. There is a version of the Docker Container per Spark Major Version. Also requirements per Spark Major Versions such as Delta Lake Jars and Azure Storage Jars are included. Both the Python and Scala API's are available for programming the Batch and Stream Services. Spark is configured to use the Hive Metastore as catalog implementation.
 
 ## Python/Scala API's: Spark Native & Apache Livy
 
